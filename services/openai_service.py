@@ -1,12 +1,28 @@
 """
 OpenAI Service
 Fallback provider after Gemini and Together AI.
+
+Also exposes get_langchain_chat_model() for use in LangChain LCEL chains.
 """
 
 from typing import Optional
 from openai import OpenAI
+from langchain_openai import ChatOpenAI
 from utils.logger import logger
 import config
+
+
+def get_langchain_chat_model() -> ChatOpenAI:
+    """
+    Return a LangChain-wrapped OpenAI chat model for use in LCEL chains.
+    Uses the same API key from config.
+    """
+    return ChatOpenAI(
+        model="gpt-4.1-mini",
+        api_key=config.OPENAI_API_KEY,
+        temperature=config.DEFAULT_TEMPERATURE,
+        max_tokens=config.MAX_OUTPUT_TOKENS,
+    )
 
 
 class OpenAIService:

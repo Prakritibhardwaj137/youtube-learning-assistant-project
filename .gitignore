@@ -69,3 +69,10 @@ data/
 # Vector DB pickle
 vector_db/*.pkl
 *.zip
+# Temporary folders
+.sixth/
+
+# Generated vector databases
+vector_db/*_index/
+vector_db/*.faiss
+vector_db/*.pkl

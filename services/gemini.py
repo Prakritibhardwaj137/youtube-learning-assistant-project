@@ -2,12 +2,28 @@
 Google Gemini API wrapper for YouLearn AI.
 Handles all LLM operations using Gemini.
 Falls back to Together AI and then OpenAI.
+
+Also exposes get_langchain_chat_model() for use in LangChain LCEL chains.
 """
 
 from typing import Optional
 import google.generativeai as genai
+from langchain_google_genai import ChatGoogleGenerativeAI
 from utils.logger import logger
 import config
+
+
+def get_langchain_chat_model() -> ChatGoogleGenerativeAI:
+    """
+    Return a LangChain-wrapped Gemini chat model for use in LCEL chains.
+    Uses the same API key and model from config.
+    """
+    return ChatGoogleGenerativeAI(
+        model=config.GEMINI_MODEL_NAME,
+        google_api_key=config.GEMINI_API_KEY,
+        temperature=config.DEFAULT_TEMPERATURE,
+        max_output_tokens=config.MAX_OUTPUT_TOKENS,
+    )
 
 
 def get_fallback_service():
